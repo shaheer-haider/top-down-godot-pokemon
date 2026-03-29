@@ -34,8 +34,6 @@ func _read_input(body: CharacterBody2D) -> void:
 		if unwalkable_layer.get_cell_source_id(next_tile) != -1:
 			return
 		target_pos = body.position + dir * TILE_SIZE
-		# 10, 10 + -1, 0
-		# 10, 10 + (-16, 0) = -6, 10
 		is_moving = true
 
 func _move_toward_target(body: CharacterBody2D, delta: float) -> void:
