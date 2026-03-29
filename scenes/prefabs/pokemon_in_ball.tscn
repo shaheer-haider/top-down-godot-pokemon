@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://vd1w68b8nil"]
+
+[ext_resource type="Script" uid="uid://b4pn8eknsngfn" path="res://scripts/pokemon/pokeball.gd" id="1_31pfy"]
+[ext_resource type="Texture2D" uid="uid://c36w7i4y57syt" path="res://assets/sprites/tilesets/basic-tileset.png" id="1_kx5bh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_31pfy"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5j8b"]
+atlas = ExtResource("1_kx5bh")
+region = Rect2(77, 143, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_burmx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5j8b")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="pokeball" type="Area2D" unique_id=1288933451 groups=["pokeball"]]
+z_index = 2
+collision_layer = 2
+script = ExtResource("1_31pfy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108740754]
+shape = SubResource("CircleShape2D_31pfy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=218616712]
+sprite_frames = SubResource("SpriteFrames_burmx")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="ready" from="." to="." method="_on_ready"]

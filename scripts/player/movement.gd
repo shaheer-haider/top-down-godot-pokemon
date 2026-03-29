@@ -1,9 +1,7 @@
 extends Node
 
 const TILE_SIZE := 16
-const MOVE_SPEED := 96.0  # pixels per second
-
-@onready var unwalkable_layer: TileMapLayer = $"../../TileMaps/TileMapLayer2"
+const MOVE_SPEED := 96.0
 
 var is_moving := false
 var target_pos := Vector2.ZERO
@@ -29,12 +27,10 @@ func _read_input(body: CharacterBody2D) -> void:
 		dir = Vector2.UP
 
 	if dir != Vector2.ZERO:
-		# if next tile is in unwalkable tilemaplayer, don't move
-		var next_tile: Vector2i = unwalkable_layer.local_to_map(body.position + dir * TILE_SIZE)
-		if unwalkable_layer.get_cell_source_id(next_tile) != -1:
-			return
-		target_pos = body.position + dir * TILE_SIZE
-		is_moving = true
+		var next_pos := body.position + dir * TILE_SIZE
+		if not body.test_move(body.global_transform, dir * TILE_SIZE):
+			target_pos = next_pos
+			is_moving = true
 
 func _move_toward_target(body: CharacterBody2D, delta: float) -> void:
 	var to_target := target_pos - body.position

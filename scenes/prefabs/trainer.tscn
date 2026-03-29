@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cmy83puov5srd"]
+
+[ext_resource type="Texture2D" uid="uid://b753tryok3fss" path="res://assets/sprites/characters.png" id="1_81q7s"]
+[ext_resource type="Script" uid="uid://8oun0b8an4dh" path="res://scripts/trainer/trainer.gd" id="2_ah7oa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ah7oa"]
+size = Vector2(9, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ah7oa"]
+atlas = ExtResource("1_81q7s")
+region = Rect2(94, 2683, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eukxb"]
+atlas = ExtResource("1_81q7s")
+region = Rect2(25, 71, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owqwf"]
+atlas = ExtResource("1_81q7s")
+region = Rect2(25, 95, 16, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_owqwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ah7oa")
+}],
+"loop": true,
+"name": &"dummy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eukxb")
+}],
+"loop": true,
+"name": &"leaf",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owqwf")
+}],
+"loop": true,
+"name": &"yellow",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eukxb"]
+size = Vector2(15, 12)
+
+[node name="trainer" type="Area2D" unique_id=1498609214]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 2
+script = ExtResource("2_ah7oa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=34289841]
+light_mask = 2
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_ah7oa")
+
+[node name="animated_sprite" type="AnimatedSprite2D" parent="." unique_id=1405140053]
+sprite_frames = SubResource("SpriteFrames_owqwf")
+animation = &"dummy"
+
+[node name="battle_start_area" type="Area2D" parent="." unique_id=1733561532]
+position = Vector2(0, 9)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="battle_start_area" unique_id=1599456571]
+light_mask = 2
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_eukxb")
