@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bkwe8h8rxejci"]
+
+[ext_resource type="Texture2D" uid="uid://ckt4lhxstkwm8" path="res://assets/sprites/pokemon/main.png" id="1_y0a55"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q38od"]
+radius = 9.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwi24"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(76, 46, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0a55"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(11, 111, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q38od"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(466, 46, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq474"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(401, 111, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsnvq"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(856, 46, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00q10"]
+atlas = ExtResource("1_y0a55")
+region = Rect2(791, 111, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jq474"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwi24")
+}],
+"loop": true,
+"name": &"bulbasaur_enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0a55")
+}],
+"loop": true,
+"name": &"bulbasaur_team",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q38od")
+}],
+"loop": true,
+"name": &"charmander_enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq474")
+}],
+"loop": true,
+"name": &"charmander_team",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsnvq")
+}],
+"loop": true,
+"name": &"squirtle_enemy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00q10")
+}],
+"loop": true,
+"name": &"squirtle_team",
+"speed": 5.0
+}]
+
+[node name="battle_pokemon" type="Area2D" unique_id=1700702953]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=875595813]
+shape = SubResource("CircleShape2D_q38od")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1414863691]
+sprite_frames = SubResource("SpriteFrames_jq474")
+animation = &"bulbasaur_team"

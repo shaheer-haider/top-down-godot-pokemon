@@ -2999,22 +2999,34 @@ y_sort_origin = -50
 collision_visibility_mode = 1
 
 [node name="player" parent="." unique_id=1556140808 instance=ExtResource("3_ninpy")]
-position = Vector2(-199, 236)
+position = Vector2(-147, 351)
 
 [node name="Trainer" parent="." unique_id=1654939630 instance=ExtResource("4_pkeo6")]
-position = Vector2(-115, 333)
+position = Vector2(-115, 336)
 trainer_id = 1
 
 [node name="Trainer2" parent="." unique_id=1498609214 instance=ExtResource("4_pkeo6")]
-position = Vector2(-60, 333)
+position = Vector2(-67, 336)
 trainer_id = 2
 
 [node name="pokeball-collectable-set" type="Node2D" parent="." unique_id=1654647203]
+position = Vector2(-195, 240)
 metadata/is_pokeball_collectable_set = true
 
 [node name="bulbasaur-pokeball" parent="pokeball-collectable-set" unique_id=1288933451 instance=ExtResource("4_egfqp")]
-position = Vector2(-162, 241)
+position = Vector2(-27, 0)
 
 [node name="charmander-pokeball2" parent="pokeball-collectable-set" unique_id=1937574799 instance=ExtResource("4_egfqp")]
-position = Vector2(-138, 241)
 pokemon_id = 4
+
+[node name="pokeball-collectable-set2" type="Node2D" parent="." unique_id=885126742]
+position = Vector2(-196, 362)
+metadata/is_pokeball_collectable_set = true
+
+[node name="bulbasaur-pokeball" parent="pokeball-collectable-set2" unique_id=1393347999 instance=ExtResource("4_egfqp")]
+position = Vector2(-27, 0)
+pokemon_id = 5
+
+[node name="charmander-pokeball2" parent="pokeball-collectable-set2" unique_id=401160331 instance=ExtResource("4_egfqp")]
+pokemon_id = 6
+pokemon_level = 100

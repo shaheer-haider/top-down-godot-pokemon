@@ -3,9 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://b753tryok3fss" path="res://assets/sprites/characters.png" id="1_81q7s"]
 [ext_resource type="Script" uid="uid://8oun0b8an4dh" path="res://scripts/trainer/trainer.gd" id="2_ah7oa"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ah7oa"]
-size = Vector2(9, 15)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ah7oa"]
 atlas = ExtResource("1_81q7s")
 region = Rect2(94, 2683, 16, 18)
@@ -45,29 +42,43 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eukxb"]
-size = Vector2(15, 12)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ah7oa"]
+size = Vector2(9, 15)
 
-[node name="trainer" type="Area2D" unique_id=1498609214]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_izone"]
+size = Vector2(40, 23.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ah7oa"]
+radius = 7.0
+
+[node name="trainer" type="Area2D" unique_id=1498609214 groups=["trainer"]]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 2
 script = ExtResource("2_ah7oa")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=34289841]
-light_mask = 2
-position = Vector2(0.5, 0.5)
-shape = SubResource("RectangleShape2D_ah7oa")
-
 [node name="animated_sprite" type="AnimatedSprite2D" parent="." unique_id=1405140053]
 sprite_frames = SubResource("SpriteFrames_owqwf")
 animation = &"dummy"
 
-[node name="battle_start_area" type="Area2D" parent="." unique_id=1733561532]
-position = Vector2(0, 9)
-collision_layer = 4
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2011837645]
+collision_layer = 2
+collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="battle_start_area" unique_id=1599456571]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2011837646]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_ah7oa")
+
+[node name="interaction_zone" type="Area2D" parent="." unique_id=2011837647]
+position = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_zone" unique_id=2011837648]
+position = Vector2(0, 8.25)
+shape = SubResource("RectangleShape2D_izone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1718904740]
 light_mask = 2
-position = Vector2(0, 6)
-shape = SubResource("RectangleShape2D_eukxb")
+shape = SubResource("CircleShape2D_ah7oa")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

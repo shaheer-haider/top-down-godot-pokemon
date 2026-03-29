@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bf5w3fbiacxif"]
+
+[ext_resource type="Texture2D" uid="uid://cf3xj2288xeet" path="res://assets/effects/battle.png" id="1_a12nh"]
+[ext_resource type="PackedScene" uid="uid://bkwe8h8rxejci" path="res://scenes/prefabs/battle_pokemon.tscn" id="1_dn72j"]
+[ext_resource type="Texture2D" uid="uid://dxfyk3oyvmblx" path="res://assets/backgrounds/battle.png" id="3_lpir7"]
+[ext_resource type="Texture2D" uid="uid://b86m212imft1f" path="res://assets/ui/battle-ui.png" id="4_6vh42"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k1nj"]
+atlas = ExtResource("1_a12nh")
+region = Rect2(291, 1707, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f4pi3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k1nj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Battle" type="Node2D" unique_id=388862158]
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=566358057]
+position = Vector2(75, -12)
+sprite_frames = SubResource("SpriteFrames_f4pi3")
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=446277610]
+position = Vector2(-26, 28)
+sprite_frames = SubResource("SpriteFrames_f4pi3")
+
+[node name="my_pokemon" parent="." unique_id=1700702953 instance=ExtResource("1_dn72j")]
+position = Vector2(-26, 25)
+
+[node name="enemy" parent="." unique_id=1113617691 instance=ExtResource("1_dn72j")]
+position = Vector2(79, -19)
+
+[node name="AnimatedSprite2D" parent="enemy" index="1" unique_id=1414863691]
+animation = &"charmander_enemy"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=405610732]
+zoom = Vector2(4, 4)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=241392425]
+
+[node name="Battle" type="Sprite2D" parent="Node2D" unique_id=469633679]
+position = Vector2(650, 321)
+texture = ExtResource("3_lpir7")
+
+[node name="BattleUi" type="Sprite2D" parent="Node2D" unique_id=1543869948]
+position = Vector2(607, -113)
+texture = ExtResource("4_6vh42")
+
+[node name="Battle2" type="Sprite2D" parent="Node2D" unique_id=1530920859]
+position = Vector2(-1098, 205)
+texture = ExtResource("1_a12nh")
+
+[node name="Control" type="Control" parent="." unique_id=125111140]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Control2" type="Control" parent="Control" unique_id=659201518]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+scale = Vector2(1.1363662, 1)
+pivot_offset = Vector2(-106, -141)
+
+[node name="TextEdit" type="TextEdit" parent="Control/Control2" unique_id=2133778856]
+layout_mode = 0
+offset_left = -115.0
+offset_top = 44.0
+offset_right = 36.0
+offset_bottom = 80.0
+text = "Hello"
+
+[editable path="my_pokemon"]
+[editable path="enemy"]

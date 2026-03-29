@@ -30,12 +30,13 @@ func clear_current_interactable(obj):
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
-		print("E pressed")
-		print("Interacted with: ", current_interactable)
 		if current_interactable.is_in_group("pokeball"):
 			add_pokemon_to_party(current_interactable.pokemon_id, current_interactable.pokemon_level)
 			if current_interactable.get_parent().has_meta("is_pokeball_collectable_set") and current_interactable.get_parent().get_meta("is_pokeball_collectable_set"):
 				current_interactable.get_parent().queue_free()
+	elif Input.is_action_just_pressed("f"):
+		if current_interactable != null and current_interactable.is_in_group("trainer"):
+			current_interactable.start_battle(self)
 	elif Input.is_action_just_pressed("p"):
 		summarize_party()
 
